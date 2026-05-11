@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Bluetooth Demo</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            text-align: center;
+        }
+
+        button {
+            padding: 16px 32px;
+            font-size: 18px;
+            background: #3880ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 24px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Web API</h2>
+    <button id="connect">Vyhledat pres BT</button>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('connect').addEventListener('click', async () => {
+            try {
+                const device = await navigator.bluetooth.requestDevice({
+                    acceptAllDevices: true
+                });
+                document.getElementById('result').innerHTML =
+                    'Vybran: <strong>' + device.name + '</strong>';
+            } catch (err) {
+                document.getElementById('result').innerHTML =
+                    'Error: ' + err.message;
+            }
+        });
+    </script>
+</body>
+
+</html>

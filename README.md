@@ -1,1 +1,0 @@
-# kartura.github.io
